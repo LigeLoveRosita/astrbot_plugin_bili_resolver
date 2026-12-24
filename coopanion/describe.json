@@ -2,8 +2,8 @@
   "tools": [
     {
       "name": "lizi_bili_resolve",
-      "description": "解析 B 站视频链接、短链或 BV/av 号，默认生成图片卡片。",
-      "summary": "解析 B 站视频链接、短链或 BV/av 号，默认生成图片卡片。",
+      "description": "查看 B 站视频资料或图片卡片。用户要求 VRChat、VRC 播放链接或 MP4 直链时，请调用 lizi_bili_vrchat_url。",
+      "summary": "查看 B 站视频资料或图片卡片。用户要求 VRChat、VRC 播放链接或 MP4 直链时，请调用 lizi_bili_vrchat_url。",
       "tags": [
         "read"
       ],
@@ -77,8 +77,8 @@
     },
     {
       "name": "lizi_bili_vrchat_url",
-      "description": "为 B 站视频获取可匿名读取的临时 VRChat MP4 播放链接。",
-      "summary": "为 B 站视频获取可匿名读取的临时 VRChat MP4 播放链接。",
+      "description": "用户要求把 B 站视频转成 VRChat、VRC 播放链接或 MP4 直链时调用。成功就直接给链接和有效期，失败就说明原因。",
+      "summary": "用户要求把 B 站视频转成 VRChat、VRC 播放链接或 MP4 直链时调用。成功就直接给链接和有效期，失败就说明原因。",
       "tags": [
         "read"
       ],
