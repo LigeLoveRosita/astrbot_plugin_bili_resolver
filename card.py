@@ -104,7 +104,7 @@ _EMOTE_TAG_RE = re.compile(r"\[[^\[\]\s]{1,12}\]")
 _TOKEN_RE = re.compile(
     r"[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u30ff\uac00-\ud7af]"
     r"|[A-Za-z0-9][A-Za-z0-9_'\-\.:/?=&%#@~]*"
-    r"|\s+"
+    r"|\n|[^\S\n]+"
     r"|."
 )
 
