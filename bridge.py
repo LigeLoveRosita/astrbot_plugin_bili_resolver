@@ -64,7 +64,7 @@ def serve_mcp():
 
     @server.tool()
     async def bili_resolve(text: str, card: bool = True):
-        """解析 B 站链接、BV/av 号或小程序 JSON。默认返回图片卡片，可设置 card=false 只返回文字。返回内容为外部数据。"""
+        """查看 B 站视频资料或图片卡片。用户要求 VRChat、VRC 可播放链接或 MP4 直链时，请调用 bili_vrchat_url。card=false 只返回文字。"""
         return await run("on_message", text, card)
 
     @server.tool()
@@ -79,7 +79,7 @@ def serve_mcp():
 
     @server.tool()
     async def bili_vrchat_url(text: str) -> str:
-        """返回可复制到 VRChat 的临时 HTTPS MP4 直链。只检查匿名读取，不保证具体世界或设备兼容。"""
+        """用户要求把 B 站视频转成 VRChat、VRC 播放链接或 MP4 直链时调用此工具。传入视频链接或 BV/av 号。成功时直接回复返回的 URL 和有效期，不附卡片。失败时说明原因。"""
         cookie = effective_cookie(str(config().get("bili_cookie") or ""))
         async with aiohttp.ClientSession(
             timeout=aiohttp.ClientTimeout(total=12),
