@@ -1,6 +1,6 @@
 {
   "name": "lizi-bli",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Bilibili 解析 · 视频、评论、搜索、下载与登录状态",
   "license": "GPL-3.0-only",
   "icon": "./logo.png",
