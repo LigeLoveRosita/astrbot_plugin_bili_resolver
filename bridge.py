@@ -18,7 +18,8 @@ spec = importlib.util.spec_from_file_location("_bili_standalone", ROOT / "__init
 package = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = package
 spec.loader.exec_module(package)
-from _bili_standalone.main import BilibiliAnalysis
+from _bili_standalone.auth import load_login
+from _bili_standalone.main import BilibiliAnalysis, HEADERS
 from _bili_standalone.standalone import AstrMessageEvent, dispatch, logger
 from _bili_standalone.vrchat import resolve_vrchat
 
@@ -79,11 +80,15 @@ def serve_mcp():
     @server.tool()
     async def bili_vrchat_url(text: str) -> str:
         """返回可复制到 VRChat 的临时 HTTPS MP4 直链。只检查匿名读取，不保证具体世界或设备兼容。"""
+        cookie = str(config().get("bili_cookie") or "").strip()
+        if not cookie:
+            cookie = str(load_login().get("cookie") or "").strip()
         async with aiohttp.ClientSession(
             timeout=aiohttp.ClientTimeout(total=12),
             cookie_jar=aiohttp.DummyCookieJar(),
+            headers=HEADERS,
         ) as session:
-            return await resolve_vrchat(session, text)
+            return await resolve_vrchat(session, text, cookie=cookie)
 
     @server.tool()
     async def bili_download(text: str):
