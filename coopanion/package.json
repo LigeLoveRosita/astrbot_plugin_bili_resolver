@@ -1,0 +1,27 @@
+{
+  "name": "cortico-world-lizi-bli",
+  "version": "1.0.0",
+  "description": "Coopanion World for Bilibili cards, search, comments and VRChat links",
+  "type": "module",
+  "main": "./index.js",
+  "exports": "./index.js",
+  "license": "GPL-3.0-only",
+  "keywords": ["cortico-world", "coopanion", "bilibili", "vrchat"],
+  "os": ["win32"],
+  "files": ["index.js", "describe.json", "LICENSE"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "lizi-bli": "1.6.4"
+  },
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "Bilibili 解析",
+    "describe": "describe.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver.git",
+    "directory": "coopanion"
+  }
+}
