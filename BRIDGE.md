@@ -4,7 +4,7 @@
 
 ## 安装独立入口
 
-下载本仓库并解压，或用 Git 克隆。在包含 bridge.py 的目录中运行以下命令。需要 Python 3.10+，推荐 3.12。以下以 Windows PowerShell 为例。
+[下载本仓库 ZIP](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip) 并解压，或用 Git 克隆。在包含 bridge.py 的目录中运行以下命令。需要 Python 3.10+，推荐 3.12。以下以 Windows PowerShell 为例。
 
 ```powershell
 python -m venv .venv
@@ -16,6 +16,10 @@ python test_bridge.py -v
 Linux 或 macOS 用 `source .venv/bin/activate` 激活环境。生成中文卡片需要微软雅黑或 Noto Sans CJK 等字体。合并高清视频和音频需要 FFmpeg。
 
 ## DeepSeek Harness
+
+**[直接下载 Windows 桌面端适配包（ZIP）](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip)**
+
+使用 Windows 安装脚本时，可跳过上方的手动安装命令。
 
 ### Windows 桌面客户端
 

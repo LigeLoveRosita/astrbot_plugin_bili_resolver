@@ -13,12 +13,16 @@ B 站链接解析、视频卡片与热门评论 · v1.5.1
 
 </div>
 
+**[直接下载 Windows 桌面端适配包（ZIP）](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip)**
+
+解压后双击 `Install-DSH-Desktop.cmd`。需要 Python 3.10+，请先完全退出 DeepSeek Harness。
+
 ## 选择接入方式
 
 | 使用场景 | 入口 | 如何开始 |
 |---|---|---|
 | 已在运行 AstrBot | AstrBot 插件 | [从本仓库安装](#安装)，无需额外启动服务 |
-| 让 DeepSeek Harness 按需解析、搜索或下载 | MCP stdio | [安装桌面客户端工具](BRIDGE.md#deepseek-harness) |
+| 让 DeepSeek Harness 按需解析、搜索或下载 | MCP stdio | [直接下载 Windows 桌面端适配包（ZIP）](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip) |
 | 在 QQ 群聊和私聊自动回复 B 站链接 | SnowLuma · OneBot v11 正向 WebSocket | [连接 SnowLuma](BRIDGE.md#snowluma) |
 
 DeepSeek Harness 和 SnowLuma 可独立运行，也可同时使用。同一个 QQ 账号只需启用一个自动解析入口，避免 AstrBot 和独立监听进程重复回复。
