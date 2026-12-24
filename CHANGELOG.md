@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.5.1
+
+- 增加 DeepSeek Harness Windows 桌面端安装与卸载脚本，使用绝对路径注册 MCP 工具。
+
 ## v1.5.0
 
 - 新增 DeepSeek Harness 的 MCP 工具及 SnowLuma OneBot v11 正向 WebSocket 入口。

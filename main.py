@@ -249,7 +249,7 @@ def _format_msg(msg_list: List[Union[List[str], str]]) -> list:
     "bilibili小组件等转链的工具,方便PC查看链接,"
     "因为之前用其他的转链总是被踢下线,所以自己写了个简单版的,"
     "从发布以来还没被踢下线",
-    "1.5.0",
+    "1.5.1",
     "https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver",
 )
 class BilibiliAnalysis(Star):
