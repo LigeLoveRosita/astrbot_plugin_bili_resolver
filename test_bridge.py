@@ -35,7 +35,7 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
             await client.initialize()
             tools = await client.list_tools()
             self.assertEqual({t.name for t in tools.tools}, {
-                "bili_resolve", "bili_search", "bili_download", "bili_comments", "bili_status"})
+                "bili_resolve", "bili_search", "bili_download", "bili_comments", "bili_status", "bili_vrchat_url"})
             result = await client.call_tool("bili_comments", {"text": "invalid"})
             self.assertFalse(result.isError)
             self.assertIn("用法", result.content[0].text)

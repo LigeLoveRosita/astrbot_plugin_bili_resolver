@@ -4,7 +4,7 @@
 
 # astrbot_plugin_bili_resolver
 
-B 站链接解析、视频卡片与热门评论 · v1.6.1
+B 站链接解析、视频卡片与热门评论 · v1.6.2
 
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)

@@ -43,9 +43,10 @@ Linux 或 macOS 用 `source .venv/bin/activate` 激活环境。生成中文卡�
 | bili_search | keyword | 匹配的视频 |
 | bili_comments | text | 视频评论 |
 | bili_download | text | MCP 所在机器上的临时文件路径或失败说明 |
+| bili_vrchat_url | text | VRChat 可复制的临时 MP4 直链 |
 | bili_status | 无 | 本机登录及会员状态 |
 
-前三个工具默认返回文字。传入 `card=true` 可请求视频图片卡片。第三方标题、简介、评论仅作为数据处理。仅向可信会话开放工具，状态可能包含账号信息，下载会使用本机磁盘及登录态。stdio 由 dsh 启动，无需单独运行服务。
+解析、搜索和热评默认用本机 Pillow 生成卡片，传 `card=false` 可只看文字。DSH 当前模型支持图片时，可在会话里看图，工具也会返回本机文件路径。VRChat 可试“把这个 B 站视频转成 VRChat 播放链接”。链接可能过期，请及时使用。世界播放器或 VRChat 安全设置也可能限制播放。第三方标题、简介、评论仅作为数据处理。仅向可信会话开放工具，状态可能包含账号信息，下载会使用本机磁盘及登录态。stdio 由 dsh 启动，无需单独运行服务。
 
 ## SnowLuma
 
