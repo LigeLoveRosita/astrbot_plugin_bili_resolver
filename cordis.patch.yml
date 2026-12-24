@@ -1,0 +1,11 @@
+- insert:
+    - id: bili-resolver
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: bili
+        transport: stdio
+        command: py
+        args:
+          - '-3'
+          - !!js (process.env.DSH_HOME || process.env.USERPROFILE + '/.dsh') + '/profiles/desktop/node_modules/dsh-plugin-bili-resolver/bridge.py'
+          - mcp
