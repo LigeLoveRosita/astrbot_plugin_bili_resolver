@@ -33,16 +33,16 @@ INNER = WIDTH - PAD * 2
 BG = (255, 255, 255)
 INK = (26, 28, 36)
 BODY = (52, 55, 66)
-SUB = (124, 129, 145)
-FAINT = (150, 155, 170)
-LINE = (234, 236, 242)
-PANEL = (247, 248, 251)
-ACCENT = (251, 114, 153)  # B 站粉
-ACCENT_SOFT = (255, 236, 243)
+SUB = (84, 94, 108)
+FAINT = (97, 107, 120)
+LINE = (223, 229, 234)
+PANEL = (242, 245, 248)
+ACCENT = (191, 37, 93)
+ACCENT_SOFT = (255, 235, 242)
+COVER_H = round(WIDTH * 9 / 16)
+AVATAR_SIZE = 52
 
-COVER_H = 330
 
-# 字体候选（Windows 优先，其次 Linux/macOS 常见中文字体）
 _FONT_FILES = {
     "regular": [
         r"C:\Windows\Fonts\msyh.ttc",
@@ -198,7 +198,7 @@ def _pill(
     h = th + pad_y * 2 + 2
     box = [xy[0], xy[1], xy[0] + w, xy[1] + h]
     draw.rounded_rectangle(
-        box, radius=h // 2, fill=bg, outline=outline, width=1 if outline else 0
+        box, radius=6, fill=bg, outline=outline, width=1 if outline else 0
     )
     draw.text(
         (xy[0] + pad_x, xy[1] + h // 2),
@@ -222,14 +222,6 @@ def _fit_cover(img: Any, w: int, h: int) -> Any:
     return img.crop((left, top, left + w, top + h))
 
 
-def _rounded_mask(size: Tuple[int, int], radius: int) -> Any:
-    mask = Image.new("L", size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle(
-        [0, 0, size[0] - 1, size[1] - 1], radius=radius, fill=255
-    )
-    return mask
-
-
 def _circle_avatar(img: Any, size: int) -> Any:
     img = img.convert("RGB")
     side = min(img.width, img.height)
@@ -245,43 +237,26 @@ def _circle_avatar(img: Any, size: int) -> Any:
     return out
 
 
-_AVATAR_COLORS = [
-    (251, 114, 153),
-    (120, 170, 255),
-    (255, 176, 102),
-    (128, 200, 160),
-    (168, 148, 255),
-    (255, 140, 130),
-]
-
-
 def _fallback_avatar(name: str, size: int) -> Any:
-    color = _AVATAR_COLORS[sum(ord(c) for c in (name or "?")) % len(_AVATAR_COLORS)]
     out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(out)
-    d.ellipse([0, 0, size - 1, size - 1], fill=color)
+    d.ellipse([0, 0, size - 1, size - 1], fill=PANEL)
     ch = (sanitize(name) or "?")[0]
-    d.text((size / 2, size / 2), ch, font=_font(int(size * 0.44), True), fill=(255, 255, 255), anchor="mm")
+    d.text((size / 2, size / 2), ch, font=_font(int(size * 0.48), True), fill=SUB, anchor="mm")
     return out
 
 
 # ---------------------------------------------------------------- 组件绘制
 
 def _draw_cover(canvas: Any, draw: Any, y: int, cover_img: Any, info: Dict[str, Any]) -> int:
-    radius = 20
-    img = _fit_cover(cover_img, INNER, COVER_H)
-    canvas.paste(img, (PAD, y), _rounded_mask((INNER, COVER_H), radius))
-
-    # 左上角品牌角标
-    badge_font = _font(21, True)
-    _pill(draw, (PAD + 16, y + 16), "bilibili", badge_font, (255, 255, 255), ACCENT, pad_x=14, pad_y=5)
+    canvas.paste(_fit_cover(cover_img, WIDTH, COVER_H), (0, y))
 
     # 右下角时长
     duration = info.get("duration") or ""
     if duration:
         f = _font(20, True)
         tw = int(draw.textlength(duration, font=f))
-        bx2, by2 = PAD + INNER - 16, y + COVER_H - 16
+        bx2, by2 = WIDTH - 24, y + COVER_H - 24
         box = [bx2 - tw - 20, by2 - 34, bx2, by2]
         draw.rounded_rectangle(box, radius=10, fill=(18, 18, 22))
         draw.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), duration, font=f, fill=(255, 255, 255), anchor="mm")
@@ -289,8 +264,9 @@ def _draw_cover(canvas: Any, draw: Any, y: int, cover_img: Any, info: Dict[str, 
 
 
 def _draw_stats(draw: Any, y: int, stat: Dict[str, Any], fmt) -> int:
-    h = 104
-    draw.rounded_rectangle([PAD, y, PAD + INNER, y + h], radius=18, fill=PANEL)
+    h = 112
+    draw.line((PAD, y, WIDTH - PAD, y), fill=LINE, width=2)
+    draw.line((PAD, y + h, WIDTH - PAD, y + h), fill=LINE, width=2)
     items = [
         ("播放", stat.get("view", 0)),
         ("点赞", stat.get("like", 0)),
@@ -300,17 +276,17 @@ def _draw_stats(draw: Any, y: int, stat: Dict[str, Any], fmt) -> int:
         ("评论", stat.get("reply", 0)),
     ]
     col_w = INNER / len(items)
-    label_font = _font(20)
+    label_font = _font(22)
     for i, (label, value) in enumerate(items):
         cx = PAD + col_w * i + col_w / 2
-        draw.text((cx, y + 30), label, font=label_font, fill=SUB, anchor="ma")
+        draw.text((cx, y + 80), label, font=label_font, fill=SUB, anchor="mm")
         text = fmt(value)
         size = 30
         value_font = _font(size, True)
         while size > 17 and draw.textlength(text, font=value_font) > col_w - 14:
             size -= 1
             value_font = _font(size, True)
-        draw.text((cx, y + 58), text, font=value_font, fill=INK, anchor="ma")
+        draw.text((cx, y + 36), text, font=value_font, fill=INK, anchor="mm")
     return y + h
 
 
@@ -332,7 +308,7 @@ def _draw_comment(
     avatar: Any,
     body_width: int,
 ) -> int:
-    avatar_size = 46
+    avatar_size = AVATAR_SIZE
     tx = PAD + avatar_size + 16
     if avatar is None:
         avatar = _fallback_avatar(comment.get("uname", "?"), avatar_size)
@@ -350,7 +326,7 @@ def _draw_comment(
     if comment.get("is_up"):
         badges.append(("UP主", ACCENT, ACCENT_SOFT))
     if comment.get("pinned"):
-        badges.append(("置顶", (255, 255, 255), (250, 180, 90)))
+        badges.append(("置顶", SUB, PANEL))
     badge_w = 0
     for label, _fg, _bg in badges:
         badge_w += int(draw.textlength(label, font=tag_font)) + 14 + 6
@@ -370,14 +346,14 @@ def _draw_comment(
     # 右侧点赞
     draw.text((PAD + INNER, y + 4), like_txt, font=like_font, fill=FAINT, anchor="ra")
 
-    body_font = _font(23)
+    body_font = _font(26)
     lines = wrap_text(draw, comment.get("message", ""), body_font, body_width, max_lines=3)
-    y = _draw_multiline(draw, (tx, y + 34), lines, body_font, BODY, 36)
+    y = _draw_multiline(draw, (tx, y + 40), lines, body_font, BODY, 40)
 
     for sub in comment.get("replies") or []:
         sub_font = _font(20)
         sub_text = f"{sanitize(sub.get('uname', ''))}：{sub.get('message', '')}"
-        sub_lines = wrap_text(draw, sub_text, sub_font, body_width - 8, max_lines=1)
+        sub_lines = wrap_text(draw, sub_text, sub_font, body_width - 12, max_lines=1)
         if sub_lines:
             draw.rounded_rectangle([tx, y + 4, tx + 4, y + 24], radius=2, fill=(226, 229, 238))
             _draw_multiline(draw, (tx + 12, y), sub_lines, sub_font, SUB, 30)
@@ -399,47 +375,41 @@ def _compose(
     draw = ImageDraw.Draw(canvas)
     y = PAD
 
+    desc_lines = []
     if with_details:
         if cover_img is not None:
-            y = _draw_cover(canvas, draw, y, cover_img, info)
-            y += 26
+            y = _draw_cover(canvas, draw, 0, cover_img, info)
+            y += 28
 
-        title_font = _font(35, True)
+        title_font = _font(40, True)
         title_lines = wrap_text(draw, info.get("title", ""), title_font, INNER, max_lines=2)
-        y = _draw_multiline(draw, (PAD, y), title_lines, title_font, INK, 48)
-        y += 22
+        y = _draw_multiline(draw, (PAD, y), title_lines, title_font, INK, 56)
+        y += 28
 
         # UP 主 · 分区 · 发布时间
         meta_font = _font(22)
-        x = PAD
-        dot_y = y + 15
-        draw.ellipse([x, dot_y - 5, x + 10, dot_y + 5], fill=ACCENT)
-        x += 20
         up_name = sanitize(info.get("owner", {}).get("name", "")) or "未知UP主"
-        draw.text((x, y), up_name, font=_font(23, True), fill=INK)
-        x += int(draw.textlength(up_name, font=_font(23, True))) + 10
         meta_pieces = [info.get("tname"), info.get("pubdate")]
         if cover_img is None and info.get("duration"):
             # 没有封面时右上角的时长角标也没了，补到这一行
             meta_pieces.append(f"时长 {info['duration']}")
-        for piece in meta_pieces:
-            if not piece:
-                continue
-            draw.text((x, y), "·", font=meta_font, fill=(200, 204, 214))
-            x += 14
-            piece = sanitize(str(piece))
-            draw.text((x, y), piece, font=meta_font, fill=SUB)
-            x += int(draw.textlength(piece, font=meta_font)) + 12
-        y += 40
+        meta = " · ".join(sanitize(str(p)) for p in meta_pieces if p)
+        meta = _ellipsize(draw, meta, meta_font, INNER * 2 // 3)
+        name_font = _font(24, True)
+        available = INNER - int(draw.textlength(meta, font=meta_font)) - 24
+        draw.text((PAD, y), _ellipsize(draw, up_name, name_font, available),
+                  font=name_font, fill=ACCENT, anchor="lm")
+        draw.text((WIDTH - PAD, y), meta, font=meta_font, fill=SUB, anchor="rm")
+        y += 44
 
         y = _draw_stats(draw, y, info.get("stat", {}), fmt)
-        y += 20
 
         desc_text = (info.get("desc") or "").strip()
         if desc_text == (info.get("title") or "").strip():
             desc_text = ""  # 简介和标题一模一样时不重复占位
         desc_lines = wrap_text(draw, desc_text, _font(22), INNER, max_lines=2)
         if desc_lines:
+            y += 20
             y = _draw_multiline(draw, (PAD, y), desc_lines, _font(22), SUB, 34)
             y += 6
     else:
@@ -449,14 +419,14 @@ def _compose(
         y = _draw_multiline(draw, (PAD, y), title_lines, title_font, INK, 38)
         y += 14
 
-    # 分隔线
-    y += 8
-    draw.line([PAD, y, PAD + INNER, y], fill=LINE, width=1)
-    y += 26
+    # 没有简介时沿用统计栏的下边线
+    if not with_details or desc_lines:
+        y += 8
+        draw.line([PAD, y, PAD + INNER, y], fill=LINE, width=1)
+    y += 28
 
     # 评论区标题
-    draw.rounded_rectangle([PAD, y + 4, PAD + 5, y + 30], radius=3, fill=ACCENT)
-    draw.text((PAD + 18, y), "热门评论", font=_font(27, True), fill=INK)
+    draw.text((PAD, y), "热门评论", font=_font(30, True), fill=INK)
     if total_comments:
         draw.text(
             (PAD + INNER, y + 8),
@@ -465,17 +435,17 @@ def _compose(
             fill=FAINT,
             anchor="ra",
         )
-    y += 48
+    y += 60
 
     if not comments:
         draw.text((PAD + 2, y), "这个视频还没有可展示的评论", font=_font(23), fill=FAINT)
         y += 44
     else:
-        body_width = INNER - 46 - 16
+        body_width = INNER - AVATAR_SIZE - 16
         for i, c in enumerate(comments):
             y = _draw_comment(canvas, draw, y, c, avatars[i] if i < len(avatars) else None, body_width)
             if i < len(comments) - 1:
-                draw.line([PAD + 62, y - 10, PAD + INNER, y - 10], fill=(242, 243, 248), width=1)
+                draw.line([PAD + AVATAR_SIZE + 16, y - 10, PAD + INNER, y - 10], fill=(242, 243, 248), width=1)
                 y += 6
 
     # 底部：链接
@@ -484,13 +454,12 @@ def _compose(
     y += 22
     link_font = _font(21)
     bvid = info.get("bvid") or ""
-    if bvid:
-        _pill(draw, (PAD, y), bvid, _font(19, True), ACCENT, ACCENT_SOFT, pad_x=10, pad_y=3)
-    link = info.get("link", "")
-    link_max = INNER - (int(draw.textlength(bvid, font=_font(19, True))) + 40 if bvid else 0)
-    link_lines = wrap_text(draw, link, link_font, link_max, max_lines=1)
-    if link_lines:
-        draw.text((PAD + (int(draw.textlength(bvid, font=_font(19, True))) + 40 if bvid else 0), y + 4), link_lines[0], font=link_font, fill=FAINT)
+    brand = "bilibili" + (f"  /  {bvid}" if bvid else "")
+    brand_font = _font(21, True)
+    draw.text((PAD, y), brand, font=brand_font, fill=ACCENT)
+    link_max = INNER - int(draw.textlength(brand, font=brand_font)) - 24
+    link = _ellipsize(draw, info.get("link") or "", link_font, link_max)
+    draw.text((WIDTH - PAD, y), link, font=link_font, fill=FAINT, anchor="ra")
     y += 40
 
     return canvas.crop((0, 0, WIDTH, min(canvas.height, y + PAD - 12)))
@@ -581,7 +550,7 @@ async def build_card(
                 avatars.append(None)
             else:
                 try:
-                    avatars.append(_circle_avatar(item, 46))
+                    avatars.append(_circle_avatar(item, AVATAR_SIZE))
                 except Exception:
                     avatars.append(None)
 
