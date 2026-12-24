@@ -4,7 +4,7 @@
 
 # astrbot_plugin_bili_resolver
 
-B 站链接解析、视频卡片与热门评论 · v1.5.0
+B 站链接解析、视频卡片与热门评论 · v1.5.1
 
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -18,24 +18,24 @@ B 站链接解析、视频卡片与热门评论 · v1.5.0
 | 使用场景 | 入口 | 如何开始 |
 |---|---|---|
 | 已在运行 AstrBot | AstrBot 插件 | [从本仓库安装](#安装)，无需额外启动服务 |
-| 让 DeepSeek Harness 按需解析、搜索或下载 | MCP stdio | [加载 Cordis 配置](BRIDGE.md#deepseek-harness) |
+| 让 DeepSeek Harness 按需解析、搜索或下载 | MCP stdio | [安装桌面客户端工具](BRIDGE.md#deepseek-harness) |
 | 在 QQ 群聊和私聊自动回复 B 站链接 | SnowLuma · OneBot v11 正向 WebSocket | [连接 SnowLuma](BRIDGE.md#snowluma) |
 
 DeepSeek Harness 和 SnowLuma 可独立运行，也可同时使用。同一个 QQ 账号只需启用一个自动解析入口，避免 AstrBot 和独立监听进程重复回复。
 
 ### 独立入口快速开始
 
-在仓库目录中激活 Python 3.10+ 虚拟环境，运行 `python -m pip install -r requirements-bridge.txt`。以下命令使用 PowerShell。
+**DeepSeek Harness 桌面客户端（Windows）**
 
-**DeepSeek Harness** 从仓库目录加载 [配置示例](bili.cordis.yml)。
+1. 安装 Python 3.10+，启动一次客户端后完全退出。
+2. [下载 ZIP](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip)，解压到固定目录，双击 `Install-DSH-Desktop.cmd`。
+3. 从桌面图标重新打开 DeepSeek Harness，新建会话。[安装细节与卸载](BRIDGE.md#deepseek-harness)
 
-```powershell
-dsh web --patch "$PWD/bili.cordis.yml"
-```
+工具通过客户端内置 MCP 加载，无需运行网页服务。安装后请保留解压目录。
 
 试着让助手“用 bili_resolve 解析 BV1GJ411x7h7”。另有 `bili_search`、`bili_comments`、`bili_download` 和 `bili_status`。下载文件保存在 MCP 服务所在机器。
 
-**SnowLuma** 请将示例地址替换为实际的正向 WebSocket 地址。如启用了鉴权，请先设置 `ONEBOT_TOKEN`。
+**SnowLuma** 在虚拟环境中执行 `python -m pip install -r requirements-bridge.txt`，请将示例地址替换为实际的正向 WebSocket 地址。如启用了鉴权，请先设置 `ONEBOT_TOKEN`。
 
 ```powershell
 $env:ONEBOT_WS_URL = 'ws://127.0.0.1:3001'

@@ -17,13 +17,16 @@ Linux 或 macOS 用 `source .venv/bin/activate` 激活环境。生成中文卡�
 
 ## DeepSeek Harness
 
-安装好 dsh 后，在已激活虚拟环境的仓库目录运行：
+### Windows 桌面客户端
 
-```powershell
-dsh web --patch "$PWD/bili.cordis.yml"
-```
+先启动一次客户端，让它创建 desktop 配置，然后从托盘完全退出。将整个项目解压到固定目录。安装 Python 3.10+（推荐 3.12，包含 pip 和 venv）后双击 `Install-DSH-Desktop.cmd`。无需安装 dsh 命令行。脚本在项目内建立虚拟环境、安装依赖并运行测试，成功后才注册工具。
 
-在工具列表中查看 `mcp__bili__bili_resolve`，或让助手“用 bili_resolve 解析 BV1GJ411x7h7”。配置采用 [DSH 官方 stdio 示例](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/mcp-memory.zh.md) 的 Cordis patch。持久化时，把示例中的 command 改为虚拟环境 Python 的绝对路径，args 的第一项改为 bridge.py 的绝对路径，再将 insert 项合并到已有的 `$DSH_HOME/cordis.patch.yml`，保留其他配置。
+重新打开桌面应用，新建会话，输入“用 bili_resolve 解析 BV1GJ411x7h7”。这是客户端内置 MCP 加载的会话工具，没有单独的市场插件页面。无需打开浏览器或单独运行 Python 服务。
+
+- 脚本仅修改 `~/.dsh/profiles/desktop/cordis.patch.yml`，设置过 `DSH_HOME` 时使用对应目录。写入前在同目录备份原文件。请勿上传配置或备份。
+- 使用 Python 和 bridge.py 的绝对路径。移动目录后重新运行安装脚本。已有同名手动配置时先检查冲突。
+- 卸载前退出客户端，在解压目录的 PowerShell 执行 `.\Install-DSH-Desktop.cmd --remove`，确认成功后再删除解压目录。登录数据单独保存。
+- 已在虚拟环境手动安装依赖时，可直接运行 `python desktop_setup.py`。若工具未显示，请确认客户端已完全重启、选择的是 desktop 配置，并检查工具权限。
 
 | 工具 | 参数 | 结果 |
 |---|---|---|
