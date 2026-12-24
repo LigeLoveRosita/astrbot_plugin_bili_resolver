@@ -4,7 +4,7 @@
 
 # astrbot_plugin_bili_resolver
 
-B 站链接解析、视频卡片与热门评论 · v1.6.0
+B 站链接解析、视频卡片与热门评论 · v1.6.1
 
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -244,3 +244,4 @@ https://www.bilibili.com/video/av114556558967080
 - 评论接口偶尔会被 B 站风控（返回空），此时卡片只显示视频信息，不影响原解析。
 - 同一群里同一个视频只会推送一次（原有去重逻辑保留）。
 - 卡片里的评论条数越多图越长，建议 `comment_count` 保持 2~5。
+

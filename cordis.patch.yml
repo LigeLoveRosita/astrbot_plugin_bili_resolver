@@ -7,5 +7,6 @@
         command: py
         args:
           - '-3'
-          - !!js (process.env.DSH_HOME || process.env.USERPROFILE + '/.dsh') + '/profiles/desktop/node_modules/dsh-plugin-bili-resolver/bridge.py'
-          - mcp
+          - !!js (process.env.DSH_HOME || process.env.USERPROFILE + '/.dsh') + '/profiles/desktop/node_modules/lizi-bli/mcp_bootstrap.py'
+        toolCallTimeoutMs: 180000
+

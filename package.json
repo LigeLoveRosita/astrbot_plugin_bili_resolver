@@ -1,9 +1,19 @@
 {
-  "name": "dsh-plugin-bili-resolver",
-  "version": "1.6.0",
+  "name": "lizi-bli",
+  "version": "1.6.1",
   "description": "Bilibili 解析 · 视频、评论、搜索、下载与登录状态",
   "license": "GPL-3.0-only",
   "icon": "./logo.png",
-  "main": "package.json",
-  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "*.py",
+    "_conf_schema.json",
+    "cordis.patch.yml",
+    "logo.png",
+    "requirements-bridge.txt"
+  ]
 }
