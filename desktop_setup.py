@@ -109,6 +109,9 @@ def choose():
 
 
 def install(profile, dest):
+    document = json.loads((profile / "package.json").read_text("utf-8-sig"))
+    if "lizi-bli" in document.get("dependencies", {}) or "lizi-bli" in document["dsh"]["profile"]["bundles"]:
+        raise SystemExit("已安装 npm 版 lizi-bli。请先在 DSH 中卸载，避免重复注册。")
     dest.mkdir()
     for name in ("__init__.py main.py analysis_bilibili.py auth.py bridge.py card.py "
                  "standalone.py video.py wbi.py test_bridge.py _conf_schema.json "

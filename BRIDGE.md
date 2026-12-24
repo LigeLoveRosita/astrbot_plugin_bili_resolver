@@ -29,6 +29,10 @@ Linux 或 macOS 用 `source .venv/bin/activate` 激活环境。生成中文卡�
 
 重启桌面端，在「插件 → 已安装」查找 `dsh-plugin-bili-resolver`。新建会话，输入“用 bili_resolve 解析 BV1GJ411x7h7”。卸载时完全退出客户端，在安装目录执行 `.\Install-DSH-Desktop.cmd --remove` 再删除安装目录。更换安装位置后请确认新版正常工作，再自行清理旧版目录。
 
+### 从旧版切换到 npm 市场版
+
+先完全退出 DSH Desktop。如果用过 ZIP 安装器，在旧安装目录执行 `Install-DSH-Desktop.cmd --remove`。如果手动注册过 MCP，先备份 `cordis.patch.yml`，再移除旧的 `bili-resolver` 注册。重新打开客户端后安装 `lizi-bli`。两种方式同时注册会导致启动时报 `duplicate loader entry id "bili-resolver"`。
+
 ### 自定义索引
 
 [个人插件索引和安装条件](https://github.com/LigeLoveRosita/dsh-plugin-index)。支持自定义索引的客户端可在「发现」中添加该源。市场版使用 Windows 的 `py -3` 和默认 desktop 配置，需要先运行 `py -3 -m pip install -r requirements-bridge.txt`。若需要独立虚拟环境或指定磁盘，请选用上面的安装器。两种安装方式请只选一种。
