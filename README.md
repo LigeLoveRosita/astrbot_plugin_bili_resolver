@@ -4,7 +4,7 @@
 
 # astrbot_plugin_bili_resolver
 
-_✨ bilibili小组件等转链的工具 ✨_
+B 站链接解析、视频卡片与热门评论 · v1.5.0
 
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -13,9 +13,40 @@ _✨ bilibili小组件等转链的工具 ✨_
 
 </div>
 
-AstrBot 插件 —— 自动解析群聊/私聊中的 B 站链接，返回视频信息摘要。
+## 选择接入方式
 
-> 本插件主要是为了避免转链容易被 QQ 踢下线的情况，本人从插件发布到现在还未被踢下线。
+| 使用场景 | 入口 | 如何开始 |
+|---|---|---|
+| 已在运行 AstrBot | AstrBot 插件 | [从本仓库安装](#安装)，无需额外启动服务 |
+| 让 DeepSeek Harness 按需解析、搜索或下载 | MCP stdio | [加载 Cordis 配置](BRIDGE.md#deepseek-harness) |
+| 在 QQ 群聊和私聊自动回复 B 站链接 | SnowLuma · OneBot v11 正向 WebSocket | [连接 SnowLuma](BRIDGE.md#snowluma) |
+
+DeepSeek Harness 和 SnowLuma 可独立运行，也可同时使用。同一个 QQ 账号只需启用一个自动解析入口，避免 AstrBot 和独立监听进程重复回复。
+
+### 独立入口快速开始
+
+在仓库目录中激活 Python 3.10+ 虚拟环境，运行 `python -m pip install -r requirements-bridge.txt`。以下命令使用 PowerShell。
+
+**DeepSeek Harness** 从仓库目录加载 [配置示例](bili.cordis.yml)。
+
+```powershell
+dsh web --patch "$PWD/bili.cordis.yml"
+```
+
+试着让助手“用 bili_resolve 解析 BV1GJ411x7h7”。另有 `bili_search`、`bili_comments`、`bili_download` 和 `bili_status`。下载文件保存在 MCP 服务所在机器。
+
+**SnowLuma** 请将示例地址替换为实际的正向 WebSocket 地址。如启用了鉴权，请先设置 `ONEBOT_TOKEN`。
+
+```powershell
+$env:ONEBOT_WS_URL = 'ws://127.0.0.1:3001'
+python bridge.py snowluma
+```
+
+连接后发送 BV 号、链接或小程序卡片即可测试。默认处理所有群聊和私聊。请按需设置群白名单。登录、状态和退出命令仅允许 `BILI_ADMINS` 指定的管理员私聊使用。
+
+[完整安装、登录与配置说明](BRIDGE.md) · [更新日志](CHANGELOG.md)
+
+运行 `python test_bridge.py -v` 可检查 MCP 通信与模拟 OneBot 消息。测试不连接真实 QQ 账号，也不验证本机的 DSH 配置。
 
 ## 效果示例
 
