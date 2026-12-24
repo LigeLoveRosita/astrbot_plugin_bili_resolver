@@ -193,11 +193,13 @@ async def fetch_nav(session: Any, cookie: str) -> Dict[str, Any]:
     if cookie:
         headers["Cookie"] = cookie
     try:
-        async with session.get(NAV_API, headers=headers) as resp:
+        async with session.get(NAV_API, headers=headers, allow_redirects=False) as resp:
+            if resp.status != 200:
+                return {"is_login": False, "error": "request_failed"}
             payload = await resp.json(content_type=None)
-    except Exception as exc:
-        logger.warning(f"查询 B 站登录状态失败: {exc!r}")
-        return {"is_login": False, "error": str(exc)}
+    except Exception:
+        logger.warning("查询 B 站登录状态失败")
+        return {"is_login": False, "error": "request_failed"}
 
     data = payload.get("data") or {}
     is_login = bool(data.get("isLogin"))

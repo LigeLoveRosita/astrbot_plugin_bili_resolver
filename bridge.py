@@ -18,7 +18,7 @@ spec = importlib.util.spec_from_file_location("_bili_standalone", ROOT / "__init
 package = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = package
 spec.loader.exec_module(package)
-from _bili_standalone.auth import load_login
+from _bili_standalone.auth import effective_cookie, fetch_nav
 from _bili_standalone.main import BilibiliAnalysis, HEADERS
 from _bili_standalone.standalone import AstrMessageEvent, dispatch, logger
 from _bili_standalone.vrchat import resolve_vrchat
@@ -80,9 +80,7 @@ def serve_mcp():
     @server.tool()
     async def bili_vrchat_url(text: str) -> str:
         """返回可复制到 VRChat 的临时 HTTPS MP4 直链。只检查匿名读取，不保证具体世界或设备兼容。"""
-        cookie = str(config().get("bili_cookie") or "").strip()
-        if not cookie:
-            cookie = str(load_login().get("cookie") or "").strip()
+        cookie = effective_cookie(str(config().get("bili_cookie") or ""))
         async with aiohttp.ClientSession(
             timeout=aiohttp.ClientTimeout(total=12),
             cookie_jar=aiohttp.DummyCookieJar(),
@@ -98,7 +96,18 @@ def serve_mcp():
     @server.tool()
     async def bili_status():
         """查询本机 B 站登录状态，不返回 Cookie。"""
-        return await run("bili_login_status", "", False)
+        cookie = effective_cookie(str(config().get("bili_cookie") or ""))
+        if not cookie:
+            return "当前没有保存 B 站登录状态。可在本机运行 python bridge.py login 扫码。"
+        async with aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(total=12), cookie_jar=aiohttp.DummyCookieJar(),
+        ) as session:
+            status = await fetch_nav(session, cookie)
+        if status.get("is_login"):
+            return "B 站已登录（大会员）。" if status.get("vip") else "B 站已登录。"
+        if status.get("error") or status.get("code") not in (0, -101):
+            return "暂时无法验证 B 站登录状态，请稍后重试。"
+        return "B 站登录已失效，请在本机重新扫码。"
 
     server.run(transport="stdio")
 

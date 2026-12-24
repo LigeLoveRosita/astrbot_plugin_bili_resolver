@@ -39,6 +39,9 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
             result = await client.call_tool("bili_comments", {"text": "invalid"})
             self.assertFalse(result.isError)
             self.assertIn("用法", result.content[0].text)
+            result = await client.call_tool("bili_status")
+            self.assertFalse(result.isError)
+            self.assertIn("没有保存 B 站登录状态", result.content[0].text)
 
     async def test_access(self):
         call = AsyncMock()
