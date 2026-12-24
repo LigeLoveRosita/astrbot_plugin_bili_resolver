@@ -9,11 +9,16 @@ from typing import List, Optional, Set, Union
 
 import aiohttp
 from aiohttp import ClientSession, ClientTimeout
-from astrbot.api.event import filter, AstrMessageEvent
-from astrbot.api.star import Context, Star, register
-from astrbot.api import logger
-import astrbot.api.message_components as Comp
-from astrbot.core.message.message_event_result import MessageChain
+if __package__ == "_bili_standalone":
+    from .standalone import (
+        filter, AstrMessageEvent, Context, Star, register, logger, Comp, MessageChain,
+    )
+else:
+    from astrbot.api.event import filter, AstrMessageEvent
+    from astrbot.api.star import Context, Star, register
+    from astrbot.api import logger
+    import astrbot.api.message_components as Comp
+    from astrbot.core.message.message_event_result import MessageChain
 
 from . import analysis_bilibili
 from . import auth as bili_auth
@@ -244,7 +249,7 @@ def _format_msg(msg_list: List[Union[List[str], str]]) -> list:
     "bilibili小组件等转链的工具,方便PC查看链接,"
     "因为之前用其他的转链总是被踢下线,所以自己写了个简单版的,"
     "从发布以来还没被踢下线",
-    "1.4.2",
+    "1.5.0",
     "https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver",
 )
 class BilibiliAnalysis(Star):
