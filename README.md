@@ -4,7 +4,7 @@
 
 # astrbot_plugin_bili_resolver
 
-B 站链接解析、视频卡片与热门评论 · v1.5.1
+B 站链接解析、视频卡片与热门评论 · v1.6.0
 
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -32,10 +32,12 @@ DeepSeek Harness 和 SnowLuma 可独立运行，也可同时使用。同一个 Q
 **DeepSeek Harness 桌面客户端（Windows）**
 
 1. 安装 Python 3.10+，启动一次客户端后完全退出。
-2. [下载 ZIP](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip)，解压到固定目录，双击 `Install-DSH-Desktop.cmd`。
+2. [下载 ZIP](https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver/archive/refs/heads/main.zip)，解压并双击 `Install-DSH-Desktop.cmd`，自由选择安装盘和文件夹。
 3. 从桌面图标重新打开 DeepSeek Harness，新建会话。[安装细节与卸载](BRIDGE.md#deepseek-harness)
 
-工具通过客户端内置 MCP 加载，无需运行网页服务。安装后请保留解压目录。
+工具通过客户端内置 MCP 加载，无需运行网页服务。安装成功后可删除解压目录。在「插件 → 已安装」查找 `dsh-plugin-bili-resolver`。
+
+[添加个人插件索引](https://github.com/LigeLoveRosita/dsh-plugin-index) · [安装位置和卸载说明](BRIDGE.md#deepseek-harness)
 
 试着让助手“用 bili_resolve 解析 BV1GJ411x7h7”。另有 `bili_search`、`bili_comments`、`bili_download` 和 `bili_status`。下载文件保存在 MCP 服务所在机器。
 

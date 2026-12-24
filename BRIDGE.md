@@ -23,14 +23,15 @@ Linux 或 macOS 用 `source .venv/bin/activate` 激活环境。生成中文卡�
 
 ### Windows 桌面客户端
 
-先启动一次客户端，让它创建 desktop 配置，然后从托盘完全退出。将整个项目解压到固定目录。安装 Python 3.10+（推荐 3.12，包含 pip 和 venv）后双击 `Install-DSH-Desktop.cmd`。无需安装 dsh 命令行。脚本在项目内建立虚拟环境、安装依赖并运行测试，成功后才注册工具。
+首次使用请先打开 DSH Desktop，再从托盘完全退出。安装 Python 3.10+（含 pip、venv 和 Tk），双击 `Install-DSH-Desktop.cmd`，选择一个可写目录。例如选择 D 盘的 Apps 目录，脚本会新建 `D:\Apps\BiliResolver`。若已存在则另建带时间戳的目录，原文件不动。取消选择不会安装。
 
-重新打开桌面应用，新建会话，输入“用 bili_resolve 解析 BV1GJ411x7h7”。这是客户端内置 MCP 加载的会话工具，没有单独的市场插件页面。无需打开浏览器或单独运行 Python 服务。
+程序、独立虚拟环境和 MCP 临时文件都放在所选位置。安装成功后可删除下载包和解压目录。请保留安装目录。客户端配置、组合包清单和备份仍在 `~/.dsh/profiles/desktop` 下，设置过 DSH_HOME 时以该目录为准。
 
-- 脚本仅修改 `~/.dsh/profiles/desktop/cordis.patch.yml`，设置过 `DSH_HOME` 时使用对应目录。写入前在同目录备份原文件。请勿上传配置或备份。
-- 使用 Python 和 bridge.py 的绝对路径。移动目录后重新运行安装脚本。已有同名手动配置时先检查冲突。
-- 卸载前退出客户端，在解压目录的 PowerShell 执行 `.\Install-DSH-Desktop.cmd --remove`，确认成功后再删除解压目录。登录数据单独保存。
-- 已在虚拟环境手动安装依赖时，可直接运行 `python desktop_setup.py`。若工具未显示，请确认客户端已完全重启、选择的是 desktop 配置，并检查工具权限。
+重启桌面端，在「插件 → 已安装」查找 `dsh-plugin-bili-resolver`。新建会话，输入“用 bili_resolve 解析 BV1GJ411x7h7”。卸载时完全退出客户端，在安装目录执行 `.\Install-DSH-Desktop.cmd --remove` 再删除安装目录。更换安装位置后请确认新版正常工作，再自行清理旧版目录。
+
+### 自定义索引
+
+[个人插件索引和安装条件](https://github.com/LigeLoveRosita/dsh-plugin-index)。支持自定义索引的客户端可在「发现」中添加该源。市场版使用 Windows 的 `py -3` 和默认 desktop 配置，需要先运行 `py -3 -m pip install -r requirements-bridge.txt`。若需要独立虚拟环境或指定磁盘，请选用上面的安装器。两种安装方式请只选一种。
 
 | 工具 | 参数 | 结果 |
 |---|---|---|
