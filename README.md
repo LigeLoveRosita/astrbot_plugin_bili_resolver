@@ -101,7 +101,13 @@ https://www.bilibili.com/video/av114556558967080?p=1
 
 ## 安装
 
-**推荐**：在 AstrBot WebUI 的插件管理页面，搜索 `astrbot_plugin_bili_resolver` 一键安装。
+要安装本仓库的版本，请在 AstrBot WebUI 的插件管理页选择从链接安装，填入以下地址：
+
+```text
+https://github.com/LigeLoveRosita/astrbot_plugin_bili_resolver
+```
+
+如果旧版提示没有更新，请先备份插件配置，检查已安装插件的 `metadata.yaml`。若 `repo` 仍指向 `chufeng`，请用上面的仓库地址安装本版本。安装后确认版本为 `1.4.1` 或更高。
 
 手动安装：将插件目录放入 AstrBot 的 `data/plugins/` 目录下，重启或热重载即可。
 
