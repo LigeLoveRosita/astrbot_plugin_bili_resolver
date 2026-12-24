@@ -1,5 +1,10 @@
 # 更新日志
 
+## v1.5.0
+
+- 新增 DeepSeek Harness 的 MCP 工具及 SnowLuma OneBot v11 正向 WebSocket 入口。
+- 独立进程复用原有解析、搜索、评论、卡片和视频逻辑。AstrBot 用户无需安装 MCP。
+
 ## v1.4.2
 
 - 仅更新插件版本号，功能与 v1.4.1 相同。

@@ -12,6 +12,7 @@ import asyncio
 import os
 import re
 import time
+import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
 from .analysis_bilibili import logger
@@ -513,7 +514,7 @@ def _temp_path(prefix: str = "bili") -> str:
                     os.remove(p)
         except Exception:
             pass
-    return os.path.join(base, f"{prefix}_{int(now * 1000)}_{os.getpid()}.png")
+    return os.path.join(base, f"{prefix}_{uuid.uuid4().hex}.png")
 
 
 async def build_card(

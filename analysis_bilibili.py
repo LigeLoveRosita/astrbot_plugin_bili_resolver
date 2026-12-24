@@ -6,7 +6,10 @@ from time import localtime, strftime
 from typing import Dict, List, Optional, Tuple, Union
 
 from aiohttp import ClientSession
-from astrbot.api import logger
+if __package__ == "_bili_standalone":
+    from .standalone import logger
+else:
+    from astrbot.api import logger
 
 from .wbi import get_query
 

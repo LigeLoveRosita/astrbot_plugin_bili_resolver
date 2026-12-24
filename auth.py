@@ -39,6 +39,10 @@ POLL_EXPIRED = 86038
 
 def data_dir() -> str:
     """插件数据目录（AstrBot 的 data/plugin_data/<插件名>）。"""
+    if __package__ == "_bili_standalone":
+        base = os.path.expanduser(os.getenv("BILI_DATA_DIR") or "~/.bili-resolver")
+        os.makedirs(base, mode=0o700, exist_ok=True)
+        return base
     try:
         from astrbot.core.utils.astrbot_path import (  # type: ignore
             get_astrbot_plugin_data_path,
