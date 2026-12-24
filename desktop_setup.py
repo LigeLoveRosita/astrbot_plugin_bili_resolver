@@ -114,7 +114,7 @@ def install(profile, dest):
         raise SystemExit("已安装 npm 版 lizi-bli。请先在 DSH 中卸载，避免重复注册。")
     dest.mkdir()
     for name in ("__init__.py main.py analysis_bilibili.py auth.py bridge.py card.py "
-                 "standalone.py video.py wbi.py test_bridge.py _conf_schema.json "
+                 "standalone.py video.py vrchat.py wbi.py test_bridge.py _conf_schema.json "
                  "requirements-bridge.txt desktop_setup.py Install-DSH-Desktop.cmd "
                  "logo.png package.json LICENSE BRIDGE.md").split():
         shutil.copy2(ROOT / name, dest / name)
