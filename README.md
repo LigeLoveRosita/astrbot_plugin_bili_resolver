@@ -17,6 +17,10 @@ B 站链接解析、视频卡片与热门评论 · v1.6.4
 
 解压后双击 `Install-DSH-Desktop.cmd`。需要 Python 3.10+，请先完全退出 DeepSeek Harness。
 
+## Coopanion 桌宠
+
+通过 Cortico World 接入 B 站卡片、搜索、热评及 VRChat 直链。[查看 Windows 安装步骤](coopanion/README.md)
+
 ## 选择接入方式
 
 | 使用场景 | 入口 | 如何开始 |
