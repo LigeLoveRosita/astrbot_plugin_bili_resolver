@@ -1,5 +1,6 @@
 """Resolve public Bilibili video pages to a header-free MP4 URL."""
 import asyncio
+from datetime import datetime, timezone
 from urllib.parse import parse_qsl, urlsplit
 
 from aiohttp import ClientError, ClientSession, ClientTimeout, DummyCookieJar
@@ -26,19 +27,48 @@ async def resolve_vrchat(session, text, *, cookie=""):
     cookie_fields = dict(field.strip().split("=", 1) for field in cookie.split(";") if "=" in field)
     cookie_values = {value for value in cookie_fields.values() if value}
     async with ClientSession(cookie_jar=DummyCookieJar(), timeout=ClientTimeout(total=5)) as viewer:
-        for credentials in (cookie, "") if cookie else ("",):
-            try:
-                play = await fetch_play_url(session, info["bvid"], info["cid"], "480P", cookie=credentials)
-            except (ClientError, asyncio.TimeoutError, RuntimeError, ValueError):
-                continue
-            link = await _anonymous_mp4(viewer, play, cookie_values)
+        candidates = []
+        checked = set()
+        for quality in ("1080P", "720P", "480P", "360P"):
+            for credentials in (cookie, "") if cookie else ("",):
+                try:
+                    play = await fetch_play_url(session, info["bvid"], info["cid"], quality, cookie=credentials)
+                except (ClientError, asyncio.TimeoutError, RuntimeError, ValueError):
+                    continue
+                if play["quality"] >= 80:
+                    link = await _anonymous_mp4(viewer, play, cookie_values, checked)
+                    if link:
+                        return _describe(link, play["quality_label"])
+                else:
+                    candidates.append(play)
+        for play in sorted(candidates, key=lambda item: item["quality"], reverse=True):
+            link = await _anonymous_mp4(viewer, play, cookie_values, checked)
             if link:
-                return link
+                return _describe(link, play["quality_label"])
     return "未找到无需登录即可读取的 MP4。该视频可能需要网页来源、登录权限，或只提供分轨视频。"
 
 
-async def _anonymous_mp4(session, play, cookie_values):
-    for candidate in dict.fromkeys([play["url"], *play["backup"]]):
+def _expires(url):
+    for key, value in parse_qsl(urlsplit(url).query):
+        if key.lower() == "deadline" and value.isascii() and value.isdecimal():
+            try:
+                return datetime.fromtimestamp(int(value), timezone.utc)
+            except (ValueError, OverflowError, OSError):
+                pass
+    return None
+
+
+def _describe(url, quality):
+    expiry = _expires(url)
+    deadline = expiry.astimezone().isoformat(timespec="minutes") if expiry else "B 站未提供到期时间"
+    return f"{url}\n画质：{quality} MP4\n有效期：{deadline}。过期后请用原视频链接重新解析。"
+
+
+async def _anonymous_mp4(session, play, cookie_values, checked):
+    for candidate in [play["url"], *play["backup"]]:
+        if candidate in checked:
+            continue
+        checked.add(candidate)
         try:
             parsed = urlsplit(candidate)
             host = parsed.hostname or ""
@@ -49,6 +79,9 @@ async def _anonymous_mp4(session, play, cookie_values):
             credentials = {"sessdata", "bili_jct", "dedeuserid", "dedeuserid__ckmd5", "sid", "cookie", "access_key"}
             if any(key.lower() in credentials or value in cookie_values
                    for key, value in parse_qsl(parsed.query)):
+                continue
+            expiry = _expires(candidate)
+            if expiry and (expiry - datetime.now(timezone.utc)).total_seconds() < 60:
                 continue
             async with session.get(candidate, headers={"Range": "bytes=0-31"},
                                    allow_redirects=False) as response:
